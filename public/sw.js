@@ -1,0 +1,4 @@
+// Lets Chimera run as an app. Pages always come fresh from the site; this only steps in when there is no connection.
+const OFF=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Chimera</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;background:#17191a;color:#f3efe9;font:18px system-ui}button{font:inherit;font-weight:700;padding:12px 24px;border:0;border-radius:12px;background:#f5a65b;color:#17191a}</style><h1>You are offline</h1><p>Chimera needs the internet. Check your connection and try again.</p><p><button onclick="location.reload()">Try again</button></p>`;
+oninstall=()=>skipWaiting();onactivate=e=>e.waitUntil(clients.claim());
+onfetch=e=>{if(e.request.mode==='navigate'&&new URL(e.request.url).pathname==='/')e.respondWith(fetch(e.request).catch(()=>new Response(OFF,{headers:{'Content-Type':'text/html; charset=utf-8'}})))};
